@@ -42,7 +42,7 @@ Opens at `http://localhost:8501`.
 
 The in-app chatbot now uses AWS Bedrock Converse. By default it connects to `eu-north-1` and uses this model/inference profile:
 
-`arn:aws:bedrock:eu-north-1:420859418876:inference-profile/eu.anthropic.claude-opus-4-5-20251101-v1:0`
+`eu.anthropic.claude-opus-4-5-20251101-v1:0`
 
 Optional environment variables:
 

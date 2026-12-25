@@ -9,10 +9,12 @@ from typing import List, Tuple
 
 import boto3
 
+from calculator import calculate
+
 BEDROCK_REGION = os.environ.get("BEDROCK_REGION", "eu-north-1")
 BEDROCK_MODEL_ID = os.environ.get(
     "BEDROCK_MODEL_ID",
-    "arn:aws:bedrock:eu-north-1:420859418876:inference-profile/eu.anthropic.claude-opus-4-5-20251101-v1:0",
+    "eu.anthropic.claude-opus-4-5-20251101-v1:0",
 )
 BEDROCK_MAX_TOKENS = int(os.environ.get("BEDROCK_MAX_TOKENS", "500"))
 BEDROCK_TEMPERATURE = float(os.environ.get("BEDROCK_TEMPERATURE", "0.5"))
@@ -625,7 +627,7 @@ Guidelines:
 
         if re.fullmatch(r"[0-9\s\+\-\*\/\(\)\.]+", message):
             try:
-                result = eval(message, {"__builtins__": {}}, {})
+                result = calculate(message)
                 return self._compose_fallback("math_result", result=result)
             except Exception:
                 pass
